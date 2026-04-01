@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+// 定义跨语言命名空间，决定 gRPC 方法全限定名前缀
+package com.nbb.iotgrpc.api;
+
+option java_multiple_files = true;
+// 定义生成的 Java 类的包名，决定代码存放路径（如何未设置，则取package com.nbb.iotgrpc.api的值）
+option java_package = "com.nbb.iotgrpc.api";
+
+// 请求消息
+message BiStreamDTO {
+  string message  = 1;
+}
+
+// 响应消息
+message BiStreamVO {
+  string message  = 1;
+}
+
+// 服务定义
+service BiStreamService {
+
+  // 1. 简单 RPC：客户端发请求，服务端回响应
+  rpc sendMessage (stream BiStreamDTO) returns (stream BiStreamVO);
+}
